@@ -1,141 +1,62 @@
-# Smart Bookmark App
+# Smart-BookMars
 
-A full-stack bookmark manager built with **Next.js 14 (App Router)**, **Supabase** (PostgreSQL + Auth + Realtime), and **Tailwind CSS**.
+Smart bookmark manager built with Next.js, Supabase Auth, and Supabase Postgres.
+
+## Repo
+
+- GitHub: `https://github.com/Vedantd2003/Smart-BookMars`
 
 ## Features
 
-- **Google OAuth** — one-click sign-in, no passwords
-- **Bookmark CRUD** — add (URL + title) and delete bookmarks
-- **Row Level Security** — users only ever see their own data
-- **Real-time Sync** — changes instantly appear across all open tabs via Supabase Realtime
-- **Responsive UI** — clean Tailwind CSS dashboard
+- Google OAuth login
+- Add and delete bookmarks
+- Per-user data isolation with RLS
+- Realtime bookmark updates
 
----
+## Local setup
 
-## Quick Start (Local Development)
-
-### 1. Clone & install
+1. Install dependencies:
 
 ```bash
-git clone <your-repo-url>
-cd smart-bookmark-app
 npm install
 ```
 
-### 2. Create a Supabase project
-
-1. Go to [supabase.com](https://supabase.com) → **New project**
-2. Note your **Project URL** and **anon key** (Settings → API)
-
-### 3. Set up the database
-
-1. In Supabase Dashboard → **SQL Editor**, paste and run the contents of `supabase-setup.sql`
-
-### 4. Enable Google OAuth
-
-1. In Supabase Dashboard → **Authentication → Providers → Google**
-2. Enable Google, add your **Client ID** and **Client Secret** from [Google Cloud Console](https://console.cloud.google.com/)
-3. Add the Supabase **Callback URL** shown in the dashboard to your Google OAuth app's "Authorized redirect URIs"
-
-### 5. Configure environment variables
+2. Create env file from template:
 
 ```bash
-cp .env.local.example .env.local
+cp .env.example .env.local
 ```
 
-Fill in `.env.local`:
+3. Fill values in `.env.local`:
 
 ```env
 NEXT_PUBLIC_SUPABASE_URL=https://your-project-id.supabase.co
 NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
 ```
 
-### 6. Run
+4. Run dev server:
 
 ```bash
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+5. Open `http://localhost:3000`
 
----
+## Environment files
 
-## Deployment to Vercel
+- Do not commit real secrets.
+- `.env` and `.env.local` are ignored by git.
+- Use `.env.example` as the template.
 
-### 1. Push to GitHub
+## Scripts
 
-```bash
-git init
-git add .
-git commit -m "Initial commit"
-git remote add origin https://github.com/<you>/<repo>.git
-git push -u origin main
-```
+- `npm run dev` - start local development server
+- `npm run build` - production build
+- `npm run start` - run production server
 
-### 2. Import on Vercel
+## Stack
 
-1. Go to [vercel.com](https://vercel.com) → **Add New Project**
-2. Import your GitHub repository
-3. Vercel auto-detects Next.js — no build config needed
-
-### 3. Add environment variables
-
-In the Vercel project → **Settings → Environment Variables**, add:
-
-| Key | Value |
-|-----|-------|
-| `NEXT_PUBLIC_SUPABASE_URL` | Your Supabase project URL |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Your Supabase anon key |
-
-### 4. Update OAuth redirect URIs
-
-Add your Vercel production URL to:
-- **Google Cloud Console** → OAuth 2.0 Client → Authorized redirect URIs:  
-  `https://your-app.vercel.app/auth/callback`
-- **Supabase Dashboard** → Authentication → URL Configuration → Redirect URLs:  
-  `https://your-app.vercel.app/auth/callback`
-
-### 5. Deploy
-
-Click **Deploy** on Vercel (or push a new commit — Vercel deploys automatically).
-
----
-
-## Project Structure
-
-```
-smart-bookmark-app/
-├── app/
-│   ├── auth/callback/route.ts   # OAuth callback handler
-│   ├── dashboard/page.tsx       # Protected dashboard (Server Component)
-│   ├── globals.css
-│   ├── layout.tsx
-│   └── page.tsx                 # Login / landing page
-├── components/
-│   ├── AddBookmarkForm.tsx      # Form to add bookmarks
-│   ├── BookmarkCard.tsx         # Individual bookmark card
-│   ├── BookmarkDashboard.tsx    # Main dashboard (Client Component + Realtime)
-│   └── LoginButton.tsx          # Google OAuth button
-├── lib/
-│   ├── supabase/
-│   │   ├── client.ts            # Browser Supabase client
-│   │   ├── middleware.ts        # Session refresh for middleware
-│   │   └── server.ts            # Server Supabase client
-│   └── types.ts                 # Shared TypeScript types
-├── middleware.ts                 # Next.js middleware (auth guard)
-├── supabase-setup.sql           # Database + RLS setup SQL
-└── .env.local.example           # Environment variable template
-```
-
----
-
-## Tech Stack
-
-| Layer | Technology |
-|-------|-----------|
-| Framework | Next.js 14 (App Router) |
-| Database | Supabase (PostgreSQL) |
-| Auth | Supabase Auth (Google OAuth) |
-| Realtime | Supabase Realtime |
-| Styling | Tailwind CSS |
-| Hosting | Vercel |
+- Next.js
+- TypeScript
+- Supabase
+- Tailwind CSS

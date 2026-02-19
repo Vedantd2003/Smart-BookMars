@@ -36,10 +36,12 @@ export default function BookmarkCard({ bookmark, onDelete }: Props) {
 
   const domain = getDomain(bookmark.url);
   const faviconUrl = getFaviconUrl(bookmark.url);
-  const formattedDate = new Date(bookmark.created_at).toLocaleDateString(
-    undefined,
-    { month: "short", day: "numeric", year: "numeric" }
-  );
+  const formattedDate = new Intl.DateTimeFormat("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(new Date(bookmark.created_at));
 
   return (
     <div className="group bg-white rounded-xl border border-slate-200 hover:border-purple-300 hover:shadow-md transition-all duration-200 p-4 flex items-start gap-3">
